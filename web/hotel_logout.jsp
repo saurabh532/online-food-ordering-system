@@ -1,0 +1,1 @@
+<% session.removeAttribute("hotelUser"); response.sendRedirect("index.jsp"); %>

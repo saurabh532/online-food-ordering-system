@@ -1,0 +1,5 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ include file="WEB-INF/hotel-db.jspf" %>
+<% Integer deliveryId=(Integer)session.getAttribute("deliveryId");if(deliveryId==null){response.sendRedirect("delivery_login.jsp");return;} %>
+<% if(!"POST".equals(request.getMethod())){response.sendError(405);return;}String action=request.getParameter("action");String from,to;if("pickup".equals(action)){from="ASSIGNED";to="OUT_FOR_DELIVERY";}else if("delivered".equals(action)){from="OUT_FOR_DELIVERY";to="DELIVERED";}else{response.sendError(400);return;}
+try(Connection con=hotelDb();PreparedStatement s=con.prepareStatement("UPDATE order_workflow SET status=? WHERE order_id=? AND delivery_id=? AND status=?")){s.setString(1,to);s.setInt(2,Integer.parseInt(request.getParameter("id")));s.setInt(3,deliveryId);s.setString(4,from);if(s.executeUpdate()!=1){response.sendError(409);return;}}response.sendRedirect("welcome_delivery.jsp"); %>

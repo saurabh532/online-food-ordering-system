@@ -1,0 +1,10 @@
+<%@ page import="java.sql.*,java.util.*,java.net.URLEncoder" %>
+<%!
+private Connection hotelDb() throws Exception {
+    Class.forName("com.mysql.cj.jdbc.Driver");
+    String password = System.getenv("TAKEAWAY_DB_PASSWORD");
+    if (password == null) throw new SQLException("Set TAKEAWAY_DB_PASSWORD before starting Tomcat.");
+    return DriverManager.getConnection("jdbc:mysql://localhost:3306/takeaway", "root", password);
+}
+private String h(String s) { return s == null ? "" : s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("\"","&quot;").replace("'","&#39;"); }
+%>

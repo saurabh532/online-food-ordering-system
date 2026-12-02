@@ -1,0 +1,3 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ include file="WEB-INF/hotel-db.jspf" %>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Hotel Login</title><%@ include file="WEB-INF/hotel-style.jspf" %></head><body><h1>Online Food Delivery System</h1><div class="topnav"><a href="index.jsp">Home</a><a class="active" href="hotel_login.jsp">Hotel</a></div><div class="panel"><h2>Hotel Staff Login</h2><% if(request.getParameter("error")!=null){ %><p>Invalid login.</p><% } %><form action="verify_hotel.jsp" method="post"><p>Username: <input name="username" required></p><p>Password: <input type="password" name="password" required></p><button>Login</button></form></div></body></html>

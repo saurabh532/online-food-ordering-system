@@ -1,0 +1,4 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ include file="WEB-INF/hotel-db.jspf" %>
+<% if(!"POST".equals(request.getMethod())){response.sendError(405);return;}
+try(Connection con=hotelDb();PreparedStatement s=con.prepareStatement("SELECT d.db_id FROM delivery d JOIN dlogin l ON l.username=d.username WHERE l.username=? AND l.password=?")){s.setString(1,request.getParameter("username"));s.setString(2,request.getParameter("password"));try(ResultSet r=s.executeQuery()){if(r.next()){session.setAttribute("deliveryId",r.getInt(1));response.sendRedirect("welcome_delivery.jsp");}else response.sendRedirect("delivery_login.jsp");}} %>

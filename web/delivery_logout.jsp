@@ -1,0 +1,1 @@
+<% session.removeAttribute("deliveryId");response.sendRedirect("index.jsp"); %>

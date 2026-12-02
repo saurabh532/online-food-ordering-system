@@ -1,0 +1,42 @@
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+config.local.properties
+setenv.bat
+setenv.sh
+
+# Database backups and local data
+*.dump
+*.bak
+database/backups/
+database/local/
+database/seed.local.sql
+
+# Java generated files
+*.class
+*.war
+*.jar
+build/
+dist/
+target/
+
+# IDE configuration
+.vscode/
+.idea/
+nbproject/private/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Windows files
+Thumbs.db
+Desktop.ini
+
+# Picasa metadata
+.picasa.ini
+.picasaoriginals/
