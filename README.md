@@ -58,7 +58,6 @@ online-food-ordering-system/
 ├── database/
 │   ├── takeaway.sql        # Reconstructed base schema
 │   └── hotel_workflow.sql  # Hotel workflow tables and trigger
-├── docs/                  # Optional screenshots and documentation
 ├── .gitignore
 └── README.md
 ```
